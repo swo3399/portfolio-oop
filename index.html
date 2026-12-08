@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sewan Oh (오세완) — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- 상단 프로필 & 한국어/영어 전환 -->
+    <header class="profile-header">
+      <div class="profile-header__top">
+        <div>
+          <h1 id="profile-name" class="profile-name">Sewan Oh (오세완)</h1>
+          <p id="profile-subtitle" class="profile-subtitle">Computer Engineering Student &amp; ROTC 67th Cadet</p>
+        </div>
+
+        <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <p id="profile-bio" class="profile-bio">
+        한국외국어대학교 글로벌캠퍼스 컴퓨터공학 심화전공 재학 중이며, 정보통신병과 및 국방 IT·C4I 체계 분야의 소프트웨어 엔지니어를 목표로 학습하고 있습니다.
+      </p>
+    </header>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- 섹션 1: Focus & Track -->
+    <section class="portfolio-section" aria-labelledby="section-title-focus">
+      <div class="section-header">
+        <h2 id="section-title-focus" class="section-title" data-section-title="focus-track">Focus &amp; Track</h2>
+        <button
+          type="button"
+          class="section-toggle-btn"
+          data-section-toggle="focus-track"
+          aria-expanded="true"
+        >
+          접기
+        </button>
+      </div>
+
+      <div class="section-body" data-section-body="focus-track">
+        <p id="track-hint" class="section-hint"></p>
+        <div id="track-grid" class="track-grid"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: Skills & Tools -->
+    <section class="portfolio-section" aria-labelledby="section-title-skills">
+      <div class="section-header">
+        <h2 id="section-title-skills" class="section-title" data-section-title="skills-tools">Skills &amp; Tools</h2>
+        <button
+          type="button"
+          class="section-toggle-btn"
+          data-section-toggle="skills-tools"
+          aria-expanded="true"
+        >
+          접기
+        </button>
+      </div>
+
+      <div class="section-body" data-section-body="skills-tools">
+        <div class="skills-toolbar">
+          <div id="category-bar" class="category-bar" role="group" aria-label="Skill categories"></div>
+
+          <div class="search-controls">
+            <input
+              id="skill-search"
+              type="search"
+              class="search-input"
+              placeholder="기술명 또는 카테고리 검색..."
+              aria-label="Search skills"
+            />
+            <button id="reset-filter-btn" type="button" class="reset-btn" hidden>필터 초기화</button>
+          </div>
+        </div>
+
+        <div id="active-track-banner" class="active-track-banner" hidden></div>
+
+        <div id="skills-list" class="skills-list"></div>
+
+        <!-- 규칙 검증 동작을 브라우저에서 직접 확인할 수 있는 보조 입력 폼 -->
+        <div class="skill-tester">
+          <button id="add-skill-toggle" type="button" class="text-btn">+ 기술 추가 테스트</button>
+          <form id="add-skill-form" class="add-skill-form" hidden>
+            <input
+              id="new-skill-name"
+              type="text"
+              class="search-input"
+              placeholder="기술명 입력 (예: Linux)"
+            />
+            <select id="new-skill-category" class="category-select" aria-label="Category">
+              <option value="Language">Language</option>
+              <option value="Web">Web</option>
+              <option value="CS &amp; Systems">CS &amp; Systems</option>
+              <option value="Tooling">Tooling</option>
+            </select>
+            <button id="add-skill-submit" type="submit" class="submit-btn">등록</button>
+          </form>
+          <p id="form-feedback" class="form-feedback" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- 하단 푸터 -->
+    <footer class="portfolio-footer">
+      <div>
+        GitHub:
+        <a href="https://github.com/swo3399" target="_blank" rel="noopener noreferrer">github.com/swo3399</a>
+      </div>
+      <div>
+        Contact:
+        <a href="mailto:swo3399@hufs.ac.kr">swo3399@hufs.ac.kr</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 객체지향 모듈 로드 (정적 호스팅 및 로컬 file:// 환경 모두 호환) -->
+  <script defer src="js/models/LocalizedText.js"></script>
+  <script defer src="js/models/TrackCard.js"></script>
+  <script defer src="js/models/SkillBadge.js"></script>
+  <script defer src="js/models/PortfolioCatalog.js"></script>
+  <script defer src="js/state/LanguageState.js"></script>
+  <script defer src="js/state/FilterState.js"></script>
+  <script defer src="js/state/CollapsibleSection.js"></script>
+  <script defer src="js/data/portfolioData.js"></script>
+  <script defer src="js/view/PortfolioRenderer.js"></script>
+  <script defer src="js/controller/PortfolioController.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
